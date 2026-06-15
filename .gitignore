@@ -1,0 +1,56 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.venv/
+venv/
+
+# Local assistant/editor state
+.claude/
+.agents/
+.codex/
+
+# External dependencies restored separately
+third_party/
+external/vendor/
+
+# Generated experiment artifacts
+outputs/
+logs/
+checkpoints/
+*.log
+runner.out
+*.pkl
+
+# Generated media and heavy run artifacts
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.bag
+*.db3
+
+# Generated USD/cache outputs
+*.asset_hash
+
+# Keep curated examples despite media/data ignore rules
+!examples/
+!examples/grasp_pools/
+!examples/grasp_pools/cube_6cm.npy
+!examples/trajectories/
+!examples/trajectories/demo_idx0.npz
+!examples/videos/
+!examples/videos/demo_idx0_lift_iso.mp4
+# Local Panda assets restored from IsaacSim; keep only placeholders.
+cosmax_panda_tesollo/assets/panda/*
+!cosmax_panda_tesollo/assets/panda/README.md
+!cosmax_panda_tesollo/assets/panda/.gitkeep
+# Duplicated extracted trajectory contents; keep the curated NPZ only.
+examples/trajectories/demo_idx0/
+
+# Vendor/manual PDFs are not required for runnable reproduction.
+cosmax_grasp_gen/docs/*.pdf
+

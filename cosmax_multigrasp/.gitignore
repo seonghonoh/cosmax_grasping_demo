@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# IsaacSim/IsaacLab cache & build
+**/_isaac_sim/
+**/outputs/
+**/logs/
+**/checkpoints/
+*.usd.bak
+
+# Large assets - sync via rsync
+assets/large_meshes/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Local config (machine-specific)
+.env
+configs/local_*.yaml
+
+# Third party (each user clones their own)
+third_party/

@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    doc = """Wrapper for the upstream DG-5F-M USD that frees the root link.
+
+The original USD at
+  ../third_party/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd
+applies PhysicsArticulationRootAPI to a FixedJoint between the hand mount
+and the world. That makes the root a fixed-base articulation, so the mount
+cannot be moved at runtime via write_root_pose_to_sim.
+
+This wrapper:
+  1. References the upstream /dg5f_right prim untouched (mesh, joints, etc.).
+  2. Moves PhysicsArticulationRootAPI from /dg5f_right/root_joint to
+     /dg5f_right (the mount Xform), so PhysX builds a free-base articulation.
+  3. Deactivates /dg5f_right/root_joint so the FixedJoint no longer pins the
+     mount to world.
+
+Path to the upstream USD is relative (../third_party/...), so this works
+on both the laptop and the robot10 server without rewriting.
+"""
+    defaultPrim = "dg5f_right"
+    metersPerUnit = 0.01
+    upAxis = "Z"
+)
+
+def Xform "dg5f_right" (
+    # Reference the full layer (no prim path) so the upstream's
+    # /__Prototype_* prims — siblings of /dg5f_right in the source layer —
+    # are pulled in alongside the link hierarchy. Without them, instanceable
+    # visual meshes under rl_dg_*/visuals/* have dangling prototype paths
+    # and render as empty Xforms. defaultPrim of the upstream layer is
+    # /dg5f_right (Xform), so this still composes the hand at our prim.
+    prepend references = @../third_party/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd@
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    over "root_joint" (
+        delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        active = false
+    )
+    {
+    }
+}

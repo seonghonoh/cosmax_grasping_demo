@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# Python / env
+# ---------------------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# ---------------------------------------------------------------------------
+# Editor / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# ---------------------------------------------------------------------------
+# External repos — cloned per README instructions, never committed
+# ---------------------------------------------------------------------------
+third_party/
+
+# ---------------------------------------------------------------------------
+# Large binary assets — populated from third_party clone + generator scripts
+# (see README §"Asset 재생성").  Kept out of git to keep clone small.
+# ---------------------------------------------------------------------------
+assets/**/*.usd
+assets/**/*.usdc
+assets/**/*.obj
+assets/**/*.stl
+assets/**/*.STL
+assets/**/*.dae
+assets/**/meshes/
+
+# ---------------------------------------------------------------------------
+# Outputs — preserved locally for reproducibility, never pushed.
+# (outputs/b0_lift can hit 100MB+ of intermediate scratch.)
+# All new generator runs land in outputs/<generator>/ (e.g. outputs/graspqp/).
+# ---------------------------------------------------------------------------
+outputs/
+
+# ---------------------------------------------------------------------------
+# Archive — the curated SeqMultiGrasp success baseline.
+# Text + PNG + small logs ARE tracked (they are the receipt).
+# Big binaries (videos, raw npy batches) stay local only.
+# ---------------------------------------------------------------------------
+archive/**/*.mp4
+archive/**/*.npy
+# ---------------------------------------------------------------------------
+# Source assets required by the staging handoff.
+# Keep these despite the broad binary-asset ignores above; generated outputs
+# remain ignored under outputs/.
+# ---------------------------------------------------------------------------
+!assets/
+!assets/hands/
+!assets/hands/dg5fm/
+!assets/hands/dg5fm/*.usd
+!assets/hands/dg5fm/visual/
+!assets/hands/dg5fm/visual/*.dae
+!assets/hands/dg5fm/collision/
+!assets/hands/dg5fm/collision/*.STL
+!assets/hands/dg5fm/urdf/
+!assets/hands/dg5fm/urdf/*.urdf
+!assets/hands/dg5fm/urdf/*.json
+!assets/hands/dg5fm/urdf/meshes/
+!assets/hands/dg5fm/urdf/meshes/*.obj
+!assets/objects/
+!assets/objects/**/*.usd
+!assets/objects/**/*.obj
+!assets/objects/**/*.mtl
+!assets/objects/**/*.png
+!assets/objects/**/*.jpg
+

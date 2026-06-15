@@ -1,0 +1,2 @@
+seed,object_code,batch_size,number of successful grasps,number of validated grasps,number of tabletop validated grasps,synthesize_success_rate,validation_success_rate,tabletop_validation_success_rate,cumulative_success_rate
+1,cube_6cm,128,26,26,26,0.203125,1.0,1.0,0.203125
